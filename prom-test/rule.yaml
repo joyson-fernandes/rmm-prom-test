@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: rmm-pr-test
+  namespace: prom-test
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: rmm-pr-test
+      rules:
+        - alert: RmmPullRequestTestNeverFires
+          expr: vector(0) > 1
+          for: 5m
+          labels:
+            severity: none
+          annotations:
+            summary: This alert can never fire; it exists to test pull requests from RMM.
