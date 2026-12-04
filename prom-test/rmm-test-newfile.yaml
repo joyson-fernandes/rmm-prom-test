@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: "rmm-test-newfile"
+  namespace: "prom-test"
+  labels:
+    "release": "kube-prometheus-stack"
+spec:
+  groups:
+    - name: "rmm-test"
+      rules:
+        - alert: "RMMTestNeverFires"
+          expr: "vector(0) > 1"
+          for: "5m"
+          labels:
+            severity: "warning"
+          annotations:
+            summary: "Test: safe to delete"
