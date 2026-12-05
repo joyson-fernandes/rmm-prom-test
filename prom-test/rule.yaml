@@ -11,7 +11,7 @@ spec:
       rules:
         - alert: RmmPullRequestTestNeverFires
           expr: vector(0) > 1
-          for: 5m
+          for: 6m
           labels:
             severity: none
           annotations:
